@@ -1,0 +1,60 @@
+{
+  "name": "zephr-agent",
+  "version": "2.0.0",
+  "description": "zephr-agent: a modern, full-system AI coding agent for your terminal. Multi-provider, streaming, tool calling, subagents, MCP, sessions. No emoji. No cruft.",
+  "type": "module",
+  "bin": {
+    "zephr": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "install.sh"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "import": "./dist/config/index.js"
+    },
+    "./tools": {
+      "types": "./dist/tools/registry.d.ts",
+      "import": "./dist/tools/registry.js"
+    },
+    "./agent": {
+      "types": "./dist/agent/core.d.ts",
+      "import": "./dist/agent/core.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "cli",
+    "terminal",
+    "llm",
+    "coding-agent",
+    "mcp"
+  ],
+  "license": "MIT"
+}
